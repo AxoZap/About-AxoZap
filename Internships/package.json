@@ -9,7 +9,7 @@
     "test:flow": "node --experimental-strip-types test/applicationFlow.test.mjs",
     "preview": "vite preview",
     "test:rounds": "node --experimental-strip-types test/applicationRounds.test.mjs",
-    "test": "npm run test:flow && npm run test:rounds && node --experimental-strip-types test/statusModel.test.mjs"
+    "test": "npm run test:flow && npm run test:rounds && node --experimental-strip-types test/statusModel.test.mjs && node --experimental-strip-types test/portals.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

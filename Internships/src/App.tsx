@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Plus } from 'lucide-react';
 import { Internship } from './types/internship';
 import { StatsHeader } from './components/StatsHeader';
+import { OpenPortalsButton } from './components/OpenPortalsButton';
 import { FilterBar } from './components/FilterBar';
 import { InternshipTable } from './components/InternshipTable';
 import { InternshipModal } from './components/InternshipModal';
@@ -171,23 +172,26 @@ export default function App() {
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-16">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10">
         {/* Clean Header */}
-        <header className="flex items-center justify-between gap-4 pb-6 mb-4 border-b border-slate-800">
+        <header className="flex flex-col items-start justify-between gap-4 pb-6 mb-4 border-b border-slate-800 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-white">
               Internship Tracker
             </h1>
           </div>
 
-          <button
-            onClick={() => {
-              setEditingInternship(null);
-              setIsModalOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors shadow-sm"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add Application</span>
-          </button>
+          <div className="flex flex-wrap items-start gap-2">
+            <OpenPortalsButton internships={internships} disabled={loading || Boolean(error)} />
+            <button
+              onClick={() => {
+                setEditingInternship(null);
+                setIsModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Application</span>
+            </button>
+          </div>
         </header>
 
         {error && <div role="alert" className="mb-4 rounded-lg border border-rose-700 bg-rose-950/50 p-3 text-sm text-rose-200">{error}</div>}
